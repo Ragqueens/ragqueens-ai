@@ -1,0 +1,6 @@
+﻿data/
+chroma_db/
+venv/
+venv311/
+__pycache__/
+.env
