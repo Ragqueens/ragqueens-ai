@@ -34,6 +34,7 @@ def chunk_text(text, chunk_size=2000, overlap=200):
     return chunks
 
 
+
 def chunk_records(records):
     chunked_records = []
 
@@ -41,7 +42,12 @@ def chunk_records(records):
         text = record["text"]
         metadata = record["metadata"]
 
-        chunks = chunk_text(text)
+        # Database ki har row ko ek single chunk rakho
+        if metadata.get("type") == "database":
+            chunks = [text]
+
+        else:
+            chunks = chunk_text(text)
 
         for i, chunk in enumerate(chunks):
             chunked_records.append({

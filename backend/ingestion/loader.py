@@ -1,4 +1,4 @@
-
+import sqlite3
 import os
 import json
 import csv
@@ -217,12 +217,73 @@ def load_csv(file_path):
     return records
 
 
+def load_sqlite(file_path):
+    records = []
+
+    conn = sqlite3.connect(str(file_path))
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT name FROM sqlite_master
+        WHERE type='table'
+    """)
+
+    tables = cursor.fetchall()
+
+    for table in tables:
+        table_name = table["name"]
+
+        cursor.execute(f'SELECT * FROM "{table_name}"')
+        rows = cursor.fetchall()
+
+        cursor.execute(f'PRAGMA table_info("{table_name}")')
+        columns = cursor.fetchall()
+
+        primary_keys = [
+            col["name"] for col in columns if col["pk"]
+        ]
+
+        for row_number, row in enumerate(rows, start=1):
+            data = dict(row)
+
+            text = f"Table: {table_name}\n"
+            text += "\n".join(
+                f"{key}: {value}"
+                for key, value in data.items()
+                if value is not None
+            )
+
+            if primary_keys:
+                record_id = "_".join(
+                    str(data[key]) for key in primary_keys
+                )
+            else:
+                record_id = str(row_number)
+
+            record = make_record(
+                text,
+                file_path.name,
+                "database",
+                f"[DB: {file_path.name}#{table_name}#{record_id}]"
+            )
+
+            if record:
+                records.append(record)
+
+    conn.close()
+
+    return records
+
+
+
 def load_dataset(dataset_path=DATASET_PATH):
     all_records = []
 
     supported_extensions = {
         ".pdf", ".docx", ".txt", ".md",
-        ".log", ".json", ".csv"
+        ".log", ".json", ".csv", ".db"
     }
 
     for file_path in Path(dataset_path).rglob("*"):
@@ -247,6 +308,8 @@ def load_dataset(dataset_path=DATASET_PATH):
                 records = load_json(file_path)
             elif extension == ".csv":
                 records = load_csv(file_path)
+            elif extension == ".db":
+                records = load_sqlite(file_path)
             else:
                 records = []
 
