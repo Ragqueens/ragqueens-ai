@@ -73,7 +73,7 @@ Provide the answer with citations.
 
 if __name__ == "__main__":
 
-    question = "Who approved payout PAY-8801 and what was the net amount?"
+    question = "Which cloud storage bucket exposed PII and SDK-related files, what files were exposed, and which security standard was violated?"
 
     print("Retrieving relevant documents...")
 
