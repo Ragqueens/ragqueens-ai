@@ -42,7 +42,7 @@ def chat(request: ChatRequest):
             detail="Question cannot be empty"
         )
 
-    chunks = retrieve_hybrid(question, top_k=5)
+    chunks = retrieve_hybrid(question, top_k=10)
 
     answer = generate_answer(question, chunks)
 
