@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliWave | Enterprise Knowledge Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+<!-- AUTHENTICATION SCREEN -->
+<section class="auth-screen" id="authScreen">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 50 50" fill="none">
+                    <path d="M7 32 C13 8, 20 8, 25 25 S37 43, 43 17"
+                          stroke="url(#authGradient)" stroke-width="3.5"
+                          stroke-linecap="round"/>
+                    <path d="M8 38 C17 19, 29 15, 42 30"
+                          stroke="url(#authGradient)" stroke-width="2.5"
+                          stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="authGradient" x1="7" y1="8" x2="43" y2="43">
+                            <stop stop-color="#A78BFA"/>
+                            <stop offset="0.5" stop-color="#67E8F9"/>
+                            <stop offset="1" stop-color="#34D399"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span>Intelli<span class="brand-highlight">Wave</span></span>
+        </div>
+
+        <div class="auth-heading">
+            <h1 id="authTitle">Welcome back!</h1>
+            <p id="authSubtitle">Sign in to continue to IntelliWave.</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="loginTab">
+                Login
+            </button>
+            <button type="button" class="auth-tab" id="signupTab">
+                Sign Up
+            </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="auth-submit">
+                Login <span>→</span>
+            </button>
+
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" hidden>
+
+            <label for="signupName">Full Name</label>
+            <input
+                type="text"
+                id="signupName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="signupEmail">Email Address</label>
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="signupPassword">Create Password</label>
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create a password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" class="auth-submit">
+                Create Account <span>→</span>
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Intelligent answers. Trusted sources.
+        </p>
+
+    </div>
+
+</section>
+
+
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>  
+    
+    <div class="app-container" id="appContainer" hidden>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 50 50" fill="none">
+                        <path d="M7 32 C13 8, 20 8, 25 25 S37 43, 43 17"
+                              stroke="url(#gradient)" stroke-width="3.5"
+                              stroke-linecap="round"/>
+                        <path d="M8 38 C17 19, 29 15, 42 30"
+                              stroke="url(#gradient)" stroke-width="2.5"
+                              stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="7" y1="8" x2="43" y2="43">
+                                <stop stop-color="#A78BFA"/>
+                                <stop offset="0.5" stop-color="#67E8F9"/>
+                                <stop offset="1" stop-color="#34D399"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <span>Intelli<span class="brand-highlight">Wave</span></span>
+            </div>
+
+            <button class="new-chat-btn" id="newChatButton">
+                <span>＋</span> New Chat
+            </button>
+
+            <div class="sidebar-section">
+                <p class="section-label">WORKSPACE</p>
+
+                <button class="sidebar-link active" id="assistantButton">
+                    ✦ <span>Assistant</span>
+                </button>
+
+                <button class="sidebar-link" id="historyButton">
+                    ◷ <span>Chat History</span>
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button class="sidebar-link" id="settingsButton">
+                    ⚙ <span>Settings</span>
+                </button>
+
+                
+<div class="profile" id="profileButton">
+
+    <div class="avatar" id="profileAvatar">U</div>
+
+    <div class="profile-info">
+        <p class="profile-name" id="profileName">Guest User</p>
+        <p class="profile-status">Online</p>
+    </div>
+
+    <span class="profile-arrow">⌄</span>
+
+    <div class="profile-dropdown" id="profileDropdown" hidden>
+
+        <div class="dropdown-user">
+            <strong id="dropdownName">Guest User</strong>
+            <small id="dropdownEmail">guest@intelliwave.ai</small>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <button type="button" id="viewProfileButton">
+            View Profile
+        </button>
+
+        <button type="button" id="editProfileButton">
+            Edit Profile
+        </button>
+
+        <button type="button" id="logoutButton" class="logout-option">
+            Log Out
+        </button>
+
+    </div>
+
+</div>
+
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <span class="topbar-label">ENTERPRISE KNOWLEDGE ASSISTANT</span>
+
+                <button class="help-btn" id="helpButton">
+                    ? <span>Help</span>
+                </button>
+            </header>
+
+            <!-- Assistant View -->
+            <section class="welcome-section" id="assistantView">
+
+                <div class="welcome-tag">
+                    <span class="status-dot"></span>
+                    YOUR AI KNOWLEDGE SPACE
+                </div>
+
+                <h1>Hey, <span class="gradient-text">there!</span></h1>
+
+                <h2>Welcome to IntelliWave</h2>
+
+                <p class="welcome-description">
+                    Your intelligent workspace to explore information,
+                    discover insights and get answers.
+                </p>
+
+                <div class="chat-box">
+
+                    <textarea
+                        id="questionInput"
+                        placeholder="Ask anything about your enterprise data..."
+                        rows="2"
+                    ></textarea>
+
+                    <div class="chat-controls">
+                        <span class="input-hint">
+                            Powered by AI · Grounded in your data
+                        </span>
+
+                        <button id="sendButton" class="send-btn">
+                            <span>Send</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="suggestions">
+                    <p>TRY ASKING</p>
+
+                    <div class="suggestion-list">
+
+                        <button class="suggestion-btn">
+                            Find payout information
+                        </button>
+
+                        <button class="suggestion-btn">
+                            Check security violations
+                        </button>
+
+                        <button class="suggestion-btn">
+                            Explore enterprise records
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Chat History View -->
+            <section class="welcome-section" id="historyView" hidden>
+
+                <div class="welcome-tag">
+                    <span class="status-dot"></span>
+                    YOUR CONVERSATIONS
+                </div>
+
+                <h2>Chat History</h2>
+
+                <p class="welcome-description">
+                    Revisit your previous conversations with IntelliWave.
+                </p>
+
+                <div id="historyList"></div>
+
+            </section>
+
+            <!-- Settings View -->
+            <section class="welcome-section" id="settingsView" hidden>
+
+                <div class="welcome-tag">
+                    <span class="status-dot"></span>
+                    PERSONALIZE YOUR SPACE
+                </div>
+
+                <h2>Settings</h2>
+
+                <p class="welcome-description">
+                    Customize your IntelliWave experience.
+                </p>
+
+                <div class="settings-panel">
+
+                    <h3>Appearance</h3>
+
+                    <label for="themeSelect">Choose Theme</label>
+
+                    <select id="themeSelect">
+                        <option value="aurora">Aurora Dark</option>
+                        <option value="midnight">Midnight Blue</option>
+                        <option value="pearl">Pearl Light</option>
+                    </select>
+
+                    <div class="settings-divider"></div>
+
+                    <h3>Preferences</h3>
+
+                    <label class="setting-option">
+                        <span>Press Enter to send</span>
+                        <input type="checkbox" id="enterToSend" checked>
+                    </label>
+
+                    <label class="setting-option">
+                        <span>Save chat history</span>
+                        <input type="checkbox" id="saveHistory" checked>
+                    </label>
+
+                    <div class="settings-divider"></div>
+
+                    <button id="clearHistoryButton" class="suggestion-btn">
+                        Clear Chat History
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Help View -->
+            <section class="welcome-section" id="helpView" hidden>
+
+                <div class="welcome-tag">
+                    <span class="status-dot"></span>
+                    INTELLIWAVE SUPPORT
+                </div>
+
+                <h2>How can we help?</h2>
+
+                <p class="welcome-description">
+                    Your guide to using IntelliWave Enterprise Knowledge Assistant.
+                </p>
+
+                <div class="settings-panel">
+
+                    <h3>How to use IntelliWave</h3>
+
+                    <p>1. Type your question in the chat box.</p>
+                    <p>2. Click Send or press Enter.</p>
+                    <p>3. Wait while IntelliWave searches your enterprise data.</p>
+                    <p>4. Read the answer and check its source citations.</p>
+
+                    <div class="settings-divider"></div>
+
+                    <h3>Example Questions</h3>
+
+                    <p>Who approved a particular payout?</p>
+                    <p>Which files were exposed in a security incident?</p>
+                    <p>What security standard was violated?</p>
+
+                    <div class="settings-divider"></div>
+
+                    <button class="suggestion-btn" id="backToAssistantButton">
+                        Back to Assistant
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>IntelliWave © 2026</span>
+                <span>Intelligent answers. Trusted sources.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
