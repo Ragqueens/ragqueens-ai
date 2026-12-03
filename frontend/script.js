@@ -198,7 +198,7 @@ async function sendQuestion() {
     );
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/chat", {
+        const response = await fetch("http://127.0.0.1:8001/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -639,9 +639,10 @@ document.getElementById("logoutButton").addEventListener("click", function() {
     showLogin();
 });
 
-// ==========================================
+
+
+
 // START AT LOGIN SCREEN
-// ==========================================
 
 authScreen.hidden = false;
 appContainer.hidden = true;

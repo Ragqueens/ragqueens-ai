@@ -47,9 +47,10 @@ def chat(request: ChatRequest):
     answer = generate_answer(question, chunks)
 
     sources = list(dict.fromkeys(
-        chunk["metadata"].get("citation", "Source unavailable")
-        for chunk in chunks
-    ))
+    chunk["metadata"].get("citation", "Source unavailable")
+    for chunk in chunks
+    if chunk["metadata"].get("citation")
+))[:5]
 
     return {
         "question": question,

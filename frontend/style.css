@@ -887,18 +887,20 @@ button:disabled {
    AUTHENTICATION SCREEN
 ========================================== */
 
+
 .auth-screen {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 2000;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 25px;
     overflow-y: auto;
-    background: rgba(5, 5, 9, 0.88);
-    backdrop-filter: blur(18px);
+    background: #050509;
+    backdrop-filter: none;
 }
+
 
 .auth-card {
     width: 100%;
@@ -1184,3 +1186,9 @@ body[data-theme="pearl"] .profile-dropdown button {
         width: 210px;
     }
 }
+
+
+[hidden] {
+    display: none !important;
+}
+
